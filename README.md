@@ -1,69 +1,108 @@
-# Retail Sales Analytics | SQL + Power BI
+# Retail Sales Analysis | SQL + Power BI
 
-An end-to-end retail sales analytics project that uses **MySQL** for data analysis and **Power BI** for interactive visualization. The project answers real business questions related to sales performance, customer behavior, regional trends, and customer retention.
+**End-to-end analytics project** combining SQL data analysis with interactive Power BI dashboards to uncover actionable business insights from retail operations.
 
-## Project Overview
-This project analyzes a synthetic retail dataset to help a business understand:
+---
 
-* Revenue trends over time
-* Best-selling products and categories
-* Regional sales performance
-* High-value customers
-* Customer retention and churn risk
+## 📊 Project Overview
 
-The analysis is performed using SQL, and the results are visualized through Power BI dashboard.
+This project demonstrates a complete analytics workflow:
+1. **Synthetic data generation** using Python
+2. **SQL-based exploratory analysis** of sales, customers, products, and regional performance  
+3. **Power BI dashboards** for stakeholder communication
 
-## Dataset
-The project uses a synthetic e-commerce dataset consisting of four related tables:
+**Real-world business questions answered:**
+- What are revenue trends and month-over-month growth patterns? (24.07M total, declining trend visible)
+- Which products and categories drive the most revenue? (Electronics #1 at 29.69%; Cotton T-Shirt leads products)
+- How do regions compare in sales performance? (South > West > North)
+- Who are the highest-value customers? (Top 10 identified; 100% repeat purchase rate)
+- What is customer retention like? (100% of tracked customers made repeat purchases)
+- How does average order value compare to total order count? (15.47K avg, 2K orders)
 
-| Table         | Description                             |
-| ------------- | --------------------------------------- |
-| `customers`   | Customer details and signup information |
-| `products`    | Product information and pricing         |
-| `orders`      | Order details                           |
-| `order_items` | Product-level order information         |
+---
 
-> The dataset is synthetically generated for learning and portfolio purposes.
+## 🛠️ Tech Stack
 
-## Tools Used
-* MySQL
-* Power BI
-* Python (Synthetic Data Generation)
+| Component | Tools |
+|-----------|-------|
+| **Database** | MySQL 8.0+ |
+| **Analysis** | SQL (Window Functions, CTEs, Aggregations) |
+| **Visualization** | Power BI Desktop |
+| **Data Generation** | Python 3.x (Pandas, NumPy, Faker) |
 
-## The Power BI dashboard includes:
+---
 
-* Monthly Revenue Trend
-* Monthly Orders
-* Revenue by Product Category
-* Revenue by Region
-* Top 5 Products by Revenue
-* Top 10 Customers by Lifetime Spend
-* Repeat Customer Rate
-* Month-over-Month Revenue Growth
+## 📈 Key Analyses & Insights
 
-## Business Questions Answered
-* How do revenue and orders change over time?
-* Which products generate the highest revenue?
-* Which product categories contribute the most to sales?
-* Which regions perform the best?
-* Who are the highest-value customers?
-* What percentage of customers are repeat buyers?
-* How is revenue growing month over month?
-* Which product ranks highest within each category?
-* How do customer cohorts compare?
-* Which customers are at risk of churning?
+### 1. **Revenue & Volume Trends**
+- **Monthly Revenue Trend:** Shows declining revenue from ~20M (early 2024) to ~9M (late 2025)
+- **Total Revenue:** 24.07M across dataset
+- **Month-over-Month Growth %:** Tracks both revenue and growth percentage changes year-over-year
+- **Finding:** Clear seasonality with declining trend suggests market saturation or seasonal downturn
 
-## SQL Concepts Used
-* JOINs
-* Aggregate Functions (`SUM`, `COUNT`, `AVG`)
-* Window Functions (`LAG`, `RANK`)
-* Common Table Expressions (CTEs)
-* Subqueries
-* Date Functions
-* Grouping & Sorting
-  
-## Future Improvements
-* Add RFM customer segmentation
-* Build interactive dashboard filters
-* Forecast future sales trends
-* Expand the dashboard with additional KPIs
+**SQL Concepts Used:** Window Functions (`LAG`), `SUM()`, `DATE_TRUNC()`, `DATE_FORMAT()`
+
+### 2. **Product Performance (Top 5)**
+- Cotton T-Shirt leads with highest revenue
+- Notebook Set, Power Bank, Wireless Earbuds, and Sunscreen SPF round out top 5
+- **Top Product Revenue:** 2.11M for single best-performing product
+
+**SQL Concepts Used:** CTEs, `RANK()`, `JOIN`, `GROUP BY`, `ORDER BY ... LIMIT 5`
+
+### 3. **Regional Performance**
+- **South Region** leads in sales volume
+- **West Region** shows strong secondary performance
+- **North Region** represents smallest market segment
+- Regional distribution relatively balanced (South > West > North)
+
+**SQL Concepts Used:** Aggregations, `GROUP BY`, Multi-table `JOIN`
+
+### 4. **Customer Segmentation**
+- **Top 10 Customers:** Lifetime spend visualization shows concentration of value
+- **Repeat Customers:** 100% repeat purchase rate indicates strong customer retention
+- **Avg Order Value:** 15.47K shows high transaction values typical of B2B or premium retail
+
+**SQL Concepts Used:** Subqueries, Window Functions, CTEs, `COUNT(DISTINCT)`
+
+### 5. **Category Analysis (5 Categories)**
+- **Electronics** dominates at 29.69% of revenue
+- **Apparel** second at 22.16%
+- **Home & Kitchen** at 17.5%
+- **Beauty** at 16.36%
+- **Stationery** at 14.29%
+- Categories fairly distributed with no extreme skew
+
+**SQL Concepts Used:** `HAVING`, Aggregations, `GROUP BY`
+
+---
+
+## 📊 Dashboard 
+<img width="1315" height="726" alt="Screenshot (284)" src="https://github.com/user-attachments/assets/a1e49cf7-334d-43d7-b3c4-899ff27dde69" />
+
+---
+
+## 💡 SQL Techniques Demonstrated
+
+This project applies a range of SQL skills relevant to data analyst roles:
+
+| Technique | Example Use Case |
+|-----------|------------------|
+| **Window Functions** (`LAG`, `RANK`, `ROW_NUMBER`) | MoM growth, product ranking, customer cohorts |
+| **CTEs (WITH clause)** | Simplifying complex multi-step queries |
+| **Joins** (INNER, LEFT) | Linking customers → orders → products |
+| **Subqueries** | Nested filtering (churn risk, top segments) |
+| **Aggregations** (`SUM`, `COUNT`, `AVG`, `MAX`) | Revenue, volume, averages |
+| **Date Functions** | Bucketing by month/quarter, cohort analysis |
+| **GROUP BY / HAVING** | Segment filtering and aggregation |
+
+---
+
+## 🎯 Learning Outcomes
+
+This project demonstrates:
+
+✅ **SQL Proficiency:** Complex queries, window functions, performance optimization   
+✅ **Business Analytics:** KPI definition, metric calculation, trend analysis  
+✅ **Data Visualization:** Dashboard design, storytelling with data  
+✅ **End-to-End Workflow:** Data → Analysis → Visualization → Insight  
+✅ **Documentation:** Clear project structure, reproducible methodology
